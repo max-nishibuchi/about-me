@@ -1,0 +1,75 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+// Fill in the PLACEHOLDER values with your real details.
+const methods = [
+  {
+    label: 'Email',
+    value: 'max.nishibuchi@gmail.com',
+    href: 'mailto:max.nishibuchi@gmail.com',
+    note: 'Best way to reach me!',
+  },
+  {
+    label: 'LinkedIn',
+    value: 'Max Nishibuchi',
+    href: 'https://www.linkedin.com/in/max-nishibuchi/',
+  },
+  {
+    label: 'Google Scholar',
+    value: 'George M. Nishibuchi',
+    href: 'https://scholar.google.com/citations?user=V1OG24AAAAAJ&hl=en',
+  },
+  {
+    label: 'GitHub',
+    value: 'github.com/windowtothewest',
+    href: 'https://github.com/windowtothewest',
+  },
+];
+---
+
+<BaseLayout
+  title="Contact · Max Nishibuchi"
+  description="Get in touch with Max Nishibuchi."
+>
+  <main class="mx-auto max-w-2xl px-6 pb-24 pt-36">
+    <p class="mb-3 font-mono text-sm uppercase tracking-[0.3em] text-accent">
+      Contact
+    </p>
+    <h1 class="font-display text-4xl font-bold text-white sm:text-5xl">
+      Get in touch
+    </h1>
+    <p class="mt-6 text-lg leading-relaxed text-slate-300">
+      PLACEHOLDER. A sentence on what you're open to — roles, collaborations, or
+      conversations about deep learning for chemistry, materials, and HPC.
+    </p>
+
+    <ul class="mt-10 space-y-3">
+      {
+        methods.map((m) => (
+          <li>
+            <a
+              href={m.href}
+              class="group flex items-center justify-between rounded-xl border border-border bg-surface/60 px-5 py-4 transition hover:border-accent/60"
+            >
+              <span class="min-w-0">
+                <span class="block text-sm text-slate-400">{m.label}</span>
+                <span class="block truncate text-white">{m.value}</span>
+                {m.note && (
+                  <span class="mt-0.5 block text-xs text-slate-500">
+                    {m.note}
+                  </span>
+                )}
+              </span>
+              <span
+                class="ml-4 shrink-0 text-slate-500 transition group-hover:translate-x-0.5 group-hover:text-accent"
+                aria-hidden="true"
+              >
+                →
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </main>
+</BaseLayout>

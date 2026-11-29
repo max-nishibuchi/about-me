@@ -1,0 +1,80 @@
+# CLAUDE.md
+
+Guidance for Claude Code when working in this repository.
+
+## Project Overview
+
+A personal professional portfolio site for Max Nishibuchi — a researcher/engineer
+in **deep learning for chemistry, materials science, and HPC** — built to support a
+job search. The signature feature is an **animated, scroll-driven vertical timeline**
+that tells the story of his research and career chronologically.
+
+The owner is **not a web developer and does not want to learn** — Claude Code does
+the implementation; the owner reviews the result visually. Favor clean, idiomatic,
+well-structured code and a polished **modern tech / dark** aesthetic.
+
+See `PROJECT_PLAN.md` for goals, roadmap, and design decisions.
+
+## Tech Stack
+
+- **Astro** (static output) — framework
+- **Tailwind CSS v4** via `@tailwindcss/vite` — styling (CSS-first config in
+  `src/styles/global.css` using `@theme`; there is no `tailwind.config.js`)
+- **GSAP + ScrollTrigger** — timeline scroll animation (in a client `<script>`)
+- **GitHub Pages** via GitHub Actions — hosting (static only; no backend, no secrets)
+
+## Repository Structure
+
+```
+src/
+  pages/index.astro        # home page
+  layouts/BaseLayout.astro # <html> shell, fonts, meta
+  components/
+    Hero.astro             # dark hero with gradient glows
+    Timeline.astro         # vertical timeline + GSAP animation
+  content.config.ts        # content collection schema (timeline)
+  content/timeline/*.md    # ONE milestone per file (the timeline's data)
+  styles/global.css        # Tailwind entry + design tokens
+public/                    # static assets served as-is (favicon, images, CV)
+.github/workflows/deploy.yml  # build + deploy to Pages
+.claude/skills/preview/       # local preview + verify workflow
+```
+
+## Core Conventions
+
+- **Timeline is data-driven.** To add/edit a milestone, edit a file in
+  `src/content/timeline/` — do NOT hardcode entries in `Timeline.astro`.
+  Schema: `year` (number), `title`, `org`, `blurb`, optional `media`. Sorts by `year`.
+- **Timeline media (figures / MD clips).** Put files in `public/timeline/` and
+  reference by path (no leading slash) in a milestone's `media` block:
+  ```yaml
+  media:
+    type: image            # or: video
+    src: timeline/fig.png  # under public/
+    alt: "..."             # images only
+    caption: "..."
+    poster: timeline/thumb.jpg   # video only, optional
+  ```
+  Images → lazy `<img>`. Videos → `<video muted loop playsinline controls>` that
+  autoplays only when `prefers-reduced-motion` is NOT set. Prefer MP4/WebM over GIF
+  for MD trajectories (smaller, higher quality). Keep clips short — large binaries
+  bloat the repo. (Static figures could later be upgraded to Astro's optimized
+  `<Image>`; public/ is used now for uniform image+video handling.)
+- **Design tokens** live in `src/styles/global.css` under `@theme`
+  (`--color-bg`, `--color-surface`, `--color-accent`, `--font-display`, …).
+  Tailwind generates matching utilities (`bg-surface`, `text-accent`, `font-display`).
+- **Accessibility:** always respect `prefers-reduced-motion` for any animation.
+- **Base path:** the site currently deploys as a GitHub *project site* under a
+  sub-path. `astro.config.mjs` sets `base`; reference public assets via
+  `import.meta.env.BASE_URL`. This changes to `/` on a custom domain / user-site
+  rename (see `astro.config.mjs` comment and `PROJECT_PLAN.md` §6).
+
+## Development Loop
+
+```bash
+npm run dev     # local dev server at http://localhost:4321 (hot reload)
+npm run build   # production build — MUST pass before pushing (CI runs the same)
+```
+
+Push to `main` → GitHub Actions builds and deploys automatically. Use the
+`preview` skill (`.claude/skills/preview/`) for the verify-before-commit routine.

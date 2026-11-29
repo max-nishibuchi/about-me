@@ -15,6 +15,9 @@ dist/
 npm-debug.log*
 yarn-error.log*
 
+# private working materials (resumes, papers, source docs) — never commit
+resources/
+
 # OS / editor cruft
 .DS_Store
 Thumbs.db

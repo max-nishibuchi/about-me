@@ -1,0 +1,20 @@
+# Major timeline groups. Each `id` is referenced by timeline entries' `institution` field.
+# Display order is computed (most-recent-first) from each group's entries.
+
+- id: microsoft
+  name: "Microsoft Quantum"
+  location: "Redmond, WA"
+  role: "Machine Learning Engineer II · Vendor"
+  summary: "Foundation-model forcefields and Hamiltonian-factorization methods for quantum chemistry."
+
+- id: quantum-ventura
+  name: "Quantum Ventura"
+  location: "Remote"
+  role: "Senior Machine Learning Engineer"
+  summary: "Led federally funded ML research end to end — $600K+ in contracts, technical direction, and HPC optimization (CP2K −66%)."
+  note: "Began while completing my M.S. thesis at Purdue."
+
+- id: purdue
+  name: "Purdue University"
+  location: "West Lafayette, IN"
+  summary: "B.S. & M.S. in Materials Engineering, with research and engineering roles throughout."

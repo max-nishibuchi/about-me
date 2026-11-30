@@ -1,7 +1,7 @@
 import { defineCollection, z } from 'astro:content';
 import { glob, file } from 'astro/loaders';
 
-// Timeline entries — grouped by institution in the component.
+// Timeline entries, grouped by institution in the component.
 // Add an entry by dropping a markdown file in src/content/timeline/.
 const timeline = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/timeline' }),
@@ -30,7 +30,7 @@ const timeline = defineCollection({
   }),
 });
 
-// Institutions — major-group metadata (src/data/institutions.yaml). Each needs a unique `id`.
+// Institutions: major-group metadata (src/data/institutions.yaml). Each needs a unique `id`.
 const institutions = defineCollection({
   loader: file('./src/data/institutions.yaml'),
   schema: z.object({
@@ -42,7 +42,7 @@ const institutions = defineCollection({
   }),
 });
 
-// Publications — a single editable YAML bibliography (src/data/publications.yaml).
+// Publications: a single editable YAML bibliography (src/data/publications.yaml).
 const publications = defineCollection({
   loader: file('./src/data/publications.yaml'),
   schema: z.object({

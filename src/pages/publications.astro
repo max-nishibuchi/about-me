@@ -26,7 +26,7 @@ const pubs = (await getCollection('publications')).sort(
     <ol class="mt-12 space-y-8">
       {
         pubs.map((p) => (
-          <li class="border-l-2 border-border pl-5">
+          <li class="border-l-2 border-border pl-5 transition-colors hover:border-accent/60">
             <div class="flex items-baseline gap-3">
               <span class="font-mono text-sm text-accent">{p.data.year}</span>
             </div>
@@ -57,7 +57,7 @@ const pubs = (await getCollection('publications')).sort(
               ))}
             </p>
             {p.data.venue && (
-              <p class="mt-1 text-sm italic text-slate-500">{p.data.venue}</p>
+              <p class="mt-1 text-sm italic text-slate-400">{p.data.venue}</p>
             )}
             {p.data.url && (
               <a

@@ -5,10 +5,10 @@ const year = new Date().getFullYear();
 
 <footer class="border-t border-white/5 px-6 py-10">
   <div
-    class="mx-auto flex max-w-5xl flex-col items-center justify-between gap-4 text-sm text-slate-500 sm:flex-row"
+    class="mx-auto flex max-w-5xl flex-col items-center justify-between gap-4 text-sm text-slate-400 sm:flex-row"
   >
     <p>© {year} Max Nishibuchi</p>
-    <div class="flex gap-6">
+    <div class="flex flex-wrap items-center justify-center gap-6">
       <a href={`${base}/#about`} class="transition hover:text-accent">About</a>
       <a href={`${base}/publications`} class="transition hover:text-accent"
         >Publications</a
@@ -18,6 +18,9 @@ const year = new Date().getFullYear();
         href="https://github.com/windowtothewest"
         class="transition hover:text-accent">GitHub</a
       >
+      <a href="#top" class="inline-flex items-center gap-1 transition hover:text-accent">
+        Back to top <span aria-hidden="true">↑</span>
+      </a>
     </div>
   </div>
 </footer>

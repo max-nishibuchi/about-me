@@ -1,5 +1,5 @@
 # Publications bibliography. Each entry needs a unique `id`.
-# Add `url:` (arXiv / DOI) where known — a few are left blank to fill in.
+# Add `url:` (arXiv / DOI) where known; a few are left blank to fill in.
 # The author entry containing "Nishibuchi" is bolded automatically.
 
 - id: baker-2026-qdk

@@ -1,0 +1,57 @@
+import { defineCollection, z } from 'astro:content';
+import { glob, file } from 'astro/loaders';
+
+// Timeline entries, grouped by institution in the component.
+// Add an entry by dropping a markdown file in src/content/timeline/.
+const timeline = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/timeline' }),
+  schema: z.object({
+    institution: z.string(), // id matching an entry in src/data/institutions.yaml
+    order: z.number().optional(), // within-institution sort (lower first); else by start desc
+    // Dates as "YYYY" or "YYYY-MM". `start` drives sorting + the group's span.
+    start: z.string().regex(/^\d{4}(-\d{2})?$/),
+    end: z.string().regex(/^\d{4}(-\d{2})?$/).optional(),
+    ongoing: z.boolean().optional(),
+    dateLabel: z.string().optional(), // manual override for the displayed date
+    hideDate: z.boolean().optional(), // suppress the per-card date (group header carries the span)
+    title: z.string(),
+    org: z.string().optional(), // small card sub-label (e.g. "with Haynes International")
+    blurb: z.string(),
+    concurrent: z.string().optional(),
+    media: z
+      .object({
+        type: z.enum(['image', 'video']),
+        src: z.string(),
+        alt: z.string().optional(),
+        caption: z.string().optional(),
+        poster: z.string().optional(),
+      })
+      .optional(),
+  }),
+});
+
+// Institutions: major-group metadata (src/data/institutions.yaml). Each needs a unique `id`.
+const institutions = defineCollection({
+  loader: file('./src/data/institutions.yaml'),
+  schema: z.object({
+    name: z.string(),
+    location: z.string().optional(),
+    role: z.string().optional(),
+    summary: z.string().optional(),
+    note: z.string().optional(), // e.g. a cross-group concurrency note
+  }),
+});
+
+// Publications: a single editable YAML bibliography (src/data/publications.yaml).
+const publications = defineCollection({
+  loader: file('./src/data/publications.yaml'),
+  schema: z.object({
+    title: z.string(),
+    authors: z.array(z.string()),
+    venue: z.string().optional(),
+    year: z.number(),
+    url: z.string().optional(),
+  }),
+});
+
+export const collections = { timeline, institutions, publications };

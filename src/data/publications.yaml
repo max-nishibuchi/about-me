@@ -1,0 +1,46 @@
+# Publications bibliography. Each entry needs a unique `id`.
+# Add `url:` (arXiv / DOI) where known; a few are left blank to fill in.
+# The author entry containing "Nishibuchi" is bolded automatically.
+
+- id: baker-2026-qdk
+  title: "QDK/Chemistry: A Modular Toolkit for Quantum Chemistry Applications"
+  authors: ["Baker, N. A.", "et al. (incl. G. M. Nishibuchi)"]
+  venue: "arXiv preprint"
+  year: 2026
+  url: "https://arxiv.org/abs/2601.15253"
+
+- id: mia-2025-neuromorphic
+  title: "Neuromorphic Cybersecurity with Semi-supervised Lifelong Learning"
+  authors:
+    ["Mia, M. Z. A.", "Bal, M.", "Lu, S.", "Nishibuchi, G. M.", "Chelian, S.", "Vasan, S.", "Sengupta, A."]
+  venue: "IEEE/ACM Int'l Conference on Neuromorphic Systems (ICONS '25), 235–238"
+  year: 2025
+  url: "https://arxiv.org/abs/2508.04610"
+
+- id: zahm-2024-lowpower
+  title: "Low-Power Cybersecurity Attack Detection Using Deep Learning on Neuromorphic Technologies"
+  authors: ["Zahm, W.", "Nishibuchi, G.", "Jose, A.", "Chelian, S.", "Vasan, S."]
+  venue: "CSIAC Journal, 8(2)"
+  year: 2024
+  # url: add link if available
+
+- id: bal-2023-bioplausible
+  title: "Bio-plausible Hierarchical Semi-Supervised Learning for Intrusion Detection"
+  authors: ["Bal, M.", "Nishibuchi, G. M.", "Chelian, S.", "Vasan, S.", "Sengupta, A."]
+  venue: "ACM Int'l Conference on Neuromorphic Systems (ICONS '23)"
+  year: 2023
+  # url: add DOI if available
+
+- id: nishibuchi-2023-cals
+  title: "Electronic, mechanical, and vibrational properties of calcium lanthanum sulfide solid solution: A DFT study"
+  authors: ["Nishibuchi, G. M.", "et al."]
+  venue: "Journal of Applied Physics, 134(17)"
+  year: 2023
+  # url: add DOI if available
+
+- id: farache-2023-haynes718
+  title: "Linking Stress-Rupture Properties to Processing Parameters of HAYNES 718 Nickel Superalloy Using Machine Learning"
+  authors: ["Farache, D. E.", "Nishibuchi, G. M.", "et al."]
+  venue: "Journal publication"
+  year: 2023
+  # url: add DOI if available

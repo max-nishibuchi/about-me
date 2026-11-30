@@ -27,6 +27,12 @@ jobs:
       - name: Build Astro site
         # Installs deps, runs `astro build`, and uploads the Pages artifact
         uses: withastro/action@v3
+<<<<<<< Updated upstream
+=======
+        with:
+          # Astro 7 requires Node >=22.22; the action defaults to Node 20.
+          node-version: "22"
+>>>>>>> Stashed changes
 
   deploy:
     needs: build

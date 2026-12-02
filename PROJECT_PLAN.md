@@ -1,10 +1,10 @@
-# Project Plan — max-nishibuchi.github.io
+# Project Plan: about-me
 
 A professional personal site to showcase a research + industry career in deep
 learning for chemistry/materials science and HPC. Built as a vehicle for both a
 job search **and** for learning front-end + agentic development.
 
-Live URL (once Pages is enabled): https://max-nishibuchi.github.io
+Live URL: https://max-nishibuchi.github.io/about-me/ (repo `max-nishibuchi/about-me`)
 
 ---
 

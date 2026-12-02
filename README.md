@@ -1,7 +1,9 @@
-# max-nishibuchi.github.io
+# about-me
 
 Personal portfolio site for Max Nishibuchi: deep learning for chemistry,
 materials science, and HPC. Features an animated, scroll-driven career timeline.
+
+The website itself was built with Claude, the text was written by me.
 
 Built with **Astro + Tailwind CSS v4 + GSAP**, deployed to **GitHub Pages**.
 

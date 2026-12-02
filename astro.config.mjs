@@ -5,9 +5,11 @@ import tailwindcss from '@tailwindcss/vite';
 // ─────────────────────────────────────────────────────────────────────────────
 // DEPLOYMENT TARGET (see PROJECT_PLAN.md §6)
 //
-// This repo is owned by the GitHub account `windowtothewest`, so GitHub Pages
-// treats it as a *project site* served under a sub-path:
-//     https://windowtothewest.github.io/max-nishibuchi.github.io/
+// The repo is `max-nishibuchi/about-me`, so GitHub Pages treats it as a
+// *project site* served under a sub-path named after the repo:
+//     https://max-nishibuchi.github.io/about-me/
+// If the repo is renamed again, `base` must match the new repo name, or every
+// CSS/JS file 404s on the live site.
 //
 // When the URL is finalized (custom domain, or a user-site rename), update the
 // two lines below — it's a one-line change each:
@@ -15,8 +17,8 @@ import tailwindcss from '@tailwindcss/vite';
 //   - user site:      site: 'https://<user>.github.io', base: '/'
 // ─────────────────────────────────────────────────────────────────────────────
 export default defineConfig({
-  site: 'https://windowtothewest.github.io',
-  base: '/max-nishibuchi.github.io',
+  site: 'https://max-nishibuchi.github.io',
+  base: '/about-me',
   vite: {
     plugins: [tailwindcss()],
   },

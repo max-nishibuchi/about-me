@@ -44,7 +44,24 @@ public/                    # static assets served as-is (favicon, images, CV)
 
 - **Timeline is data-driven.** To add/edit a milestone, edit a file in
   `src/content/timeline/` — do NOT hardcode entries in `Timeline.astro`.
-  Schema: `year` (number), `title`, `org`, `blurb`, optional `media`. Sorts by `year`.
+  Schema (see `src/content.config.ts`): `institution` (id in
+  `src/data/institutions.yaml`), `start`/`end` ("YYYY" or "YYYY-MM"), `title`,
+  `blurb`, optional `org`, `order`, `hideDate`, `concurrent`, `media`, `aside`.
+  Groups sort most-recent-first; cards in a group by `start` desc (or `order`).
+- **Side column (`aside`).** Cards shown to the right of a timeline card on wide
+  screens (stacked below it on phones), for paper figures and links. Naming a
+  `publication` (an id in `src/data/publications.yaml`) fills in its title,
+  venue, year and "Read the paper" link; a typo in the id fails the build.
+  ```yaml
+  aside:
+    - publication: nishibuchi-2023-cals   # or give `title:` instead
+      image: timeline/fig.png             # under public/; click enlarges it
+      alt: "..."
+      caption: "..."                      # shown when enlarged
+      description: "..."                  # card text (falls back to caption)
+      links:                              # optional extra links
+        - { label: "Code", url: "https://github.com/..." }
+  ```
 - **Timeline media (figures / MD clips).** Put files in `public/timeline/` and
   reference by path (no leading slash) in a milestone's `media` block:
   ```yaml

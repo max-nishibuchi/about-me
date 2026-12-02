@@ -11,8 +11,7 @@
   name: "Quantum Ventura"
   location: "Remote"
   role: "Senior Machine Learning Engineer"
-  summary: "Led federally funded ML research end to end: $600K+ in contracts, technical direction, and HPC optimization (CP2K −66%)."
-  note: "Began while completing my M.S. thesis at Purdue."
+  summary: "Led federally funded ML research end to end from technical proposal to implementation and presentation to government stakeholders. Brought in over $600K in funding through technical proposals."
 
 - id: purdue
   name: "Purdue University"

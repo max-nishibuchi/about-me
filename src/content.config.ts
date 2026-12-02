@@ -1,5 +1,22 @@
-import { defineCollection, z } from 'astro:content';
+import { defineCollection, reference, z } from 'astro:content';
 import { glob, file } from 'astro/loaders';
+
+// A side card shown in the column beside a timeline entry (paper figure + links).
+// Naming a `publication` pulls its title, venue, year and link from publications.yaml.
+const asideCard = z
+  .object({
+    publication: reference('publications').optional(),
+    label: z.string().optional(), // small eyebrow; defaults to "Publication" or "Related"
+    title: z.string().optional(), // overrides the publication title; required without one
+    description: z.string().optional(),
+    image: z.string().optional(), // path under public/, e.g. timeline/fig.png
+    alt: z.string().optional(),
+    caption: z.string().optional(), // shown when the figure is enlarged
+    links: z.array(z.object({ label: z.string(), url: z.string() })).optional(),
+  })
+  .refine((c) => c.publication || c.title, {
+    message: 'A side card needs either `publication` or `title`.',
+  });
 
 // Timeline entries, grouped by institution in the component.
 // Add an entry by dropping a markdown file in src/content/timeline/.
@@ -27,6 +44,7 @@ const timeline = defineCollection({
         poster: z.string().optional(),
       })
       .optional(),
+    aside: z.array(asideCard).optional(), // cards in the right-hand column
   }),
 });
 

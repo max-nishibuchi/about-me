@@ -60,9 +60,37 @@ const dateLabel = (d: Entry['data']) => {
 // public/ assets must be prefixed with the deploy base path.
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const asset = (src: string) => `${base}/${src.replace(/^\//, '')}`;
+// Links: external URLs pass through; local files (e.g. a PDF in public/) get the base path.
+const isExternal = (url: string) => /^[a-z][a-z0-9+.-]*:/i.test(url);
+const linkHref = (url: string) => (isExternal(url) ? url : asset(url));
+
+// Side cards: fill in title/venue/year/link from the bibliography when a card
+// names a `publication`; any extra `links` follow the paper link.
+const pubs = new Map(
+  (await getCollection('publications')).map((p) => [p.id, p.data]),
+);
+const asideCards = (e: Entry) =>
+  (e.data.aside ?? []).map((c) => {
+    const pub = c.publication ? pubs.get(c.publication.id) : undefined;
+    const links = [
+      ...(pub?.url ? [{ label: 'Read the paper', url: pub.url }] : []),
+      ...(c.links ?? []),
+    ];
+    return {
+      ...c,
+      label: c.label ?? (pub ? 'Publication' : 'Related'),
+      title: c.title ?? pub?.title ?? '',
+      meta: pub ? [pub.venue, pub.year].filter(Boolean).join(' · ') : undefined,
+      links,
+    };
+  });
+
+// Two-column row on large screens: main card | side column. Shared by the
+// institution headers so everything lines up with the cards.
+const row = 'lg:grid lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start lg:gap-x-8';
 ---
 
-<section id="timeline" class="relative mx-auto max-w-2xl scroll-mt-24 px-6 py-32">
+<section id="timeline" class="relative mx-auto max-w-5xl scroll-mt-24 px-6 py-32">
   <p class="mb-3 font-mono text-sm uppercase tracking-[0.3em] text-accent">
     Experience
   </p>
@@ -81,37 +109,39 @@ const asset = (src: string) => `${base}/${src.replace(/^\//, '')}`;
       groups.map((g) => (
         <section class="mb-20 last:mb-0">
           {/* institution header (major) */}
-          <header class="relative pl-14">
+          <header class:list={['relative pl-14', row]}>
             <span class="absolute left-4 top-1 h-4 w-4 -translate-x-1/2 rounded-full bg-accent shadow-[0_0_14px_2px] shadow-accent/60 ring-4 ring-bg" />
-            <h3 class="font-display text-2xl font-bold tracking-tight text-white">
-              {g.meta?.name ?? g.id}
-            </h3>
-            <p class="mt-1 font-mono text-sm text-accent">
-              {spanLabel(g.minStart, g.maxEnd)}
-              {g.meta?.location && (
-                <span class="text-slate-400"> · {g.meta.location}</span>
+            <div>
+              <h3 class="font-display text-2xl font-bold tracking-tight text-white">
+                {g.meta?.name ?? g.id}
+              </h3>
+              <p class="mt-1 font-mono text-sm text-accent">
+                {spanLabel(g.minStart, g.maxEnd)}
+                {g.meta?.location && (
+                  <span class="text-slate-400"> · {g.meta.location}</span>
+                )}
+              </p>
+              {g.meta?.role && (
+                <p class="mt-1 text-sm font-medium text-slate-300">
+                  {g.meta.role}
+                </p>
               )}
-            </p>
-            {g.meta?.role && (
-              <p class="mt-1 text-sm font-medium text-slate-300">
-                {g.meta.role}
-              </p>
-            )}
-            {g.meta?.summary && (
-              <p class="mt-2 text-sm text-slate-400">{g.meta.summary}</p>
-            )}
-            {g.meta?.note && (
-              <p class="mt-2 flex items-start gap-1.5 text-sm text-accent/90">
-                <span aria-hidden="true">↳</span>
-                <span>{g.meta.note}</span>
-              </p>
-            )}
+              {g.meta?.summary && (
+                <p class="mt-2 text-sm text-slate-400">{g.meta.summary}</p>
+              )}
+              {g.meta?.note && (
+                <p class="mt-2 flex items-start gap-1.5 text-sm text-accent/90">
+                  <span aria-hidden="true">↳</span>
+                  <span>{g.meta.note}</span>
+                </p>
+              )}
+            </div>
           </header>
 
           {/* projects (minor) */}
           <div class="mt-6 space-y-5">
             {g.items.map((e) => (
-              <div class="timeline-item relative pl-14">
+              <div class:list={['timeline-item relative pl-14', row]}>
                 <span class="absolute left-4 top-3 h-2.5 w-2.5 -translate-x-1/2 rounded-full bg-accent/70 ring-4 ring-bg" />
                 <div class="rounded-xl border border-border bg-surface/60 p-6 backdrop-blur transition-colors hover:border-accent/40">
                   {!e.data.hideDate && (
@@ -167,6 +197,73 @@ const asset = (src: string) => `${base}/${src.replace(/^\//, '')}`;
                     </figure>
                   )}
                 </div>
+
+                {/* side column: publication figures / links */}
+                {e.data.aside && e.data.aside.length > 0 && (
+                  <div class="relative mt-4 space-y-4 lg:mt-0">
+                    <span
+                      aria-hidden="true"
+                      class="absolute -left-8 top-7 hidden w-8 border-t border-dashed border-accent/40 lg:block"
+                    />
+                    {asideCards(e).map((c) => (
+                      <aside class="timeline-aside overflow-hidden rounded-xl border border-accent/20 bg-surface/40 backdrop-blur transition-colors hover:border-accent/50">
+                        {c.image && (
+                          <button
+                            type="button"
+                            class="group relative block w-full cursor-zoom-in border-b border-border bg-bg/40"
+                            data-zoom-src={asset(c.image)}
+                            data-zoom-alt={c.alt ?? ''}
+                            data-zoom-caption={c.caption ?? ''}
+                          >
+                            <img
+                              src={asset(c.image)}
+                              alt={c.alt ?? ''}
+                              loading="lazy"
+                              class="block w-full transition-opacity group-hover:opacity-90"
+                            />
+                            <span class="absolute right-2 top-2 rounded-md bg-bg/85 px-2 py-1 font-mono text-[11px] text-slate-200 opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+                              Click to enlarge
+                            </span>
+                          </button>
+                        )}
+                        <div class="p-5">
+                          <p class="font-mono text-xs uppercase tracking-[0.2em] text-accent-2">
+                            {c.label}
+                          </p>
+                          <h5 class="mt-2 font-display text-base font-semibold leading-snug text-white">
+                            {c.title}
+                          </h5>
+                          {c.meta && (
+                            <p class="mt-1 text-xs italic text-slate-400">{c.meta}</p>
+                          )}
+                          {/* card text; falls back to the figure caption */}
+                          {(c.description || c.caption) && (
+                            <p class="mt-3 text-sm text-slate-300">
+                              {c.description || c.caption}
+                            </p>
+                          )}
+                          {c.links.length > 0 && (
+                            <div class="mt-4 flex flex-wrap gap-x-5 gap-y-2">
+                              {c.links.map((l) => (
+                                <a
+                                  href={linkHref(l.url)}
+                                  class="inline-flex items-center gap-1 text-sm font-medium text-accent transition-all hover:gap-2"
+                                  {...(isExternal(l.url) && {
+                                    target: '_blank',
+                                    rel: 'noopener noreferrer',
+                                  })}
+                                >
+                                  {l.label}
+                                  <span aria-hidden="true">→</span>
+                                </a>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      </aside>
+                    ))}
+                  </div>
+                )}
               </div>
             ))}
           </div>
@@ -174,6 +271,22 @@ const asset = (src: string) => `${base}/${src.replace(/^\//, '')}`;
       ))
     }
   </div>
+
+  <!-- full-size figure viewer for side-card images (Esc, backdrop click or Close dismisses) -->
+  <dialog
+    id="figure-lightbox"
+    class="m-auto w-[min(94vw,80rem)] overflow-hidden rounded-xl border border-border bg-surface p-0 text-slate-300 backdrop:bg-black/80 backdrop:backdrop-blur-sm"
+  >
+    <div class="flex justify-end px-3 pt-3">
+      <form method="dialog">
+        <button class="rounded-md px-3 py-1 text-sm text-slate-400 transition hover:bg-bg/60 hover:text-white">
+          Close <span aria-hidden="true">✕</span>
+        </button>
+      </form>
+    </div>
+    <img class="mx-auto block max-h-[78vh] w-auto max-w-full cursor-zoom-out p-3" alt="" />
+    <p data-caption class="px-5 pb-4 text-sm text-slate-400"></p>
+  </dialog>
 </section>
 
 <script>
@@ -202,6 +315,25 @@ const asset = (src: string) => `${base}/${src.replace(/^\//, '')}`;
       });
     });
 
+    // Side cards slide in just after their main card (from the right on wide
+    // screens, from below when stacked so nothing pokes past the viewport edge).
+    const wide = window.matchMedia('(min-width: 64rem)').matches;
+    gsap.utils.toArray<HTMLElement>('.timeline-aside').forEach((card) => {
+      gsap.from(card, {
+        opacity: 0,
+        x: wide ? 32 : 0,
+        y: wide ? 0 : 24,
+        duration: 0.7,
+        delay: 0.15,
+        ease: 'power2.out',
+        scrollTrigger: {
+          trigger: card,
+          start: 'top 85%',
+          toggleActions: 'play none none reverse',
+        },
+      });
+    });
+
     // GIF-like autoplay for MD clips, only when reduced motion isn't requested.
     document
       .querySelectorAll<HTMLVideoElement>('.timeline-video')
@@ -211,5 +343,29 @@ const asset = (src: string) => `${base}/${src.replace(/^\//, '')}`;
           /* autoplay may be blocked; controls remain available */
         });
       });
+  }
+
+  // Click-to-enlarge for side-card figures (works with or without motion).
+  const lightbox = document.getElementById(
+    'figure-lightbox',
+  ) as HTMLDialogElement | null;
+  if (lightbox) {
+    const img = lightbox.querySelector('img')!;
+    const caption = lightbox.querySelector<HTMLElement>('[data-caption]')!;
+    document
+      .querySelectorAll<HTMLButtonElement>('[data-zoom-src]')
+      .forEach((btn) => {
+        btn.addEventListener('click', () => {
+          img.src = btn.dataset.zoomSrc!;
+          img.alt = btn.dataset.zoomAlt ?? '';
+          caption.textContent = btn.dataset.zoomCaption ?? '';
+          caption.hidden = !caption.textContent;
+          lightbox.showModal();
+        });
+      });
+    // Clicking the backdrop or the enlarged image closes it.
+    lightbox.addEventListener('click', (ev) => {
+      if (ev.target === lightbox || ev.target === img) lightbox.close();
+    });
   }
 </script>

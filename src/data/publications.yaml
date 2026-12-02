@@ -36,11 +36,11 @@
   authors: ["Nishibuchi, G. M.", "et al."]
   venue: "Journal of Applied Physics, 134(17)"
   year: 2023
-  # url: add DOI if available
+  url: "https://doi.org/10.1063/5.0164766"
 
 - id: farache-2023-haynes718
   title: "Linking Stress-Rupture Properties to Processing Parameters of HAYNES 718 Nickel Superalloy Using Machine Learning"
   authors: ["Farache, D. E.", "Nishibuchi, G. M.", "et al."]
-  venue: "Journal publication"
+  venue: "Proc. 10th Int'l Symposium on Superalloy 718 and Derivatives (Springer)"
   year: 2023
-  # url: add DOI if available
+  url: https://doi.org/10.1007/978-3-031-27447-3_24

@@ -44,3 +44,10 @@
   venue: "Proc. 10th Int'l Symposium on Superalloy 718 and Derivatives (Springer)"
   year: 2023
   url: https://doi.org/10.1007/978-3-031-27447-3_24
+
+- id: nishibuchi-2025-polymers
+  title: "Screening Low-Flammability Polymers Through Chemistry-Aware ML"
+  authors: ["George M. Nishibuchi", "Suhas Chelian", "Wyler Zahm", "Srini Vasan", "Richard E. Lyon"]
+  venue: "DSIAC Volume 9 No. 2"
+  year: 2025
+  url: https://dsiac.dtic.mil/articles/screening-low-flammability-polymers-through-chemistry-aware-ml/

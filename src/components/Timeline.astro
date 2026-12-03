@@ -94,7 +94,13 @@ const bandEdge = (i: number) =>
   ridgePath({ base: 46, amp: 22, freq: 0.0055, seed: 2.1 + i * 1.7 }, 1600, 80, 20);
 const projectId = (e: Entry) => `project-${e.id}`;
 const destination = (url: string) =>
-  url.includes('arxiv.org') ? 'arXiv' : url.includes('doi.org') ? 'DOI' : 'Link';
+  url.includes('arxiv.org')
+    ? 'arXiv'
+    : url.includes('doi.org')
+      ? 'DOI'
+      : url.includes('dsiac.dtic.mil')
+        ? 'DSIAC'
+        : 'Link';
 ---
 
 <section id="timeline" class="mx-auto max-w-6xl scroll-mt-24 px-6 pb-28 pt-16">

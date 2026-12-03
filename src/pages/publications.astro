@@ -7,7 +7,13 @@ const pubs = (await getCollection('publications')).sort(
   (a, b) => b.data.year - a.data.year,
 );
 const destination = (url: string) =>
-  url.includes('arxiv.org') ? 'arXiv' : url.includes('doi.org') ? 'DOI' : 'Link';
+  url.includes('arxiv.org')
+    ? 'arXiv'
+    : url.includes('doi.org')
+      ? 'DOI'
+      : url.includes('dsiac.dtic.mil')
+        ? 'DSIAC'
+        : 'Link';
 ---
 
 <BaseLayout

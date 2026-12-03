@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
+import { person } from '../data/person';
 
 interface Props {
   title?: string;
@@ -10,7 +11,7 @@ interface Props {
 
 const {
   title = 'Max Nishibuchi',
-  description = 'Deep learning for chemistry, materials science, and high-performance computing.',
+  description = person.summary,
 } = Astro.props;
 
 // BASE_URL has no trailing slash (e.g. "/about-me", or "/" at root).
@@ -90,6 +91,8 @@ const ogImage = new URL(`${base}/og-image.png`, Astro.site);
       })();
     </script>
     <meta name="description" content={description} />
+    {/* proves site ownership to Google Search Console; keep it, or verification lapses */}
+    <meta name="google-site-verification" content="H6L5fau6evv2YMnXZOo46m6CmBcWXNQJulXOglPE9hI" />
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
 
@@ -112,7 +115,10 @@ const ogImage = new URL(`${base}/og-image.png`, Astro.site);
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
+    <link rel="sitemap" href={`${base}/sitemap-index.xml`} />
     <title>{title}</title>
+    {/* page-specific extras, e.g. structured data on the home page */}
+    <slot name="head" />
   </head>
   <body>
     <div id="top" aria-hidden="true"></div>

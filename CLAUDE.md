@@ -90,6 +90,12 @@ public/                    # static assets served as-is (favicon, images, CV)
   Never `text-white`, `text-slate-*` or `bg-white/*` (they don't flip). For a
   one-off per-mode tweak use the `dark:` variant (it follows `data-theme`).
 - **Accessibility:** always respect `prefers-reduced-motion` for any animation.
+- **SEO / identity:** `src/data/person.ts` is the single source for the owner's
+  name variants (Max Nishibuchi, George M. Nishibuchi, ...), summary and profile
+  links. It feeds the default meta description, the schema.org `ProfilePage` /
+  `Person` JSON-LD on the home page (`alternateName`, `sameAs`), the Contact page
+  and the footer. `@astrojs/sitemap` writes `sitemap-index.xml`. Internal page
+  links end in `/` to match the canonical URLs (avoids a redirect per click).
 - **Base path:** the site currently deploys as a GitHub *project site* under a
   sub-path. `astro.config.mjs` sets `base`; reference public assets via
   `import.meta.env.BASE_URL`. This changes to `/` on a custom domain / user-site

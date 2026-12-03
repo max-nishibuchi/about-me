@@ -1,4 +1,6 @@
 ---
+import { person } from '../data/person';
+
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const year = new Date().getFullYear();
 ---
@@ -7,15 +9,15 @@ const year = new Date().getFullYear();
   <div
     class="mx-auto flex max-w-5xl flex-col items-center justify-between gap-4 text-sm text-muted sm:flex-row"
   >
-    <p>© {year} Max Nishibuchi</p>
+    <p>© {year} George M. (Max) Nishibuchi</p>
     <div class="flex flex-wrap items-center justify-center gap-6">
       <a href={`${base}/#about`} class="transition hover:text-accent">About</a>
-      <a href={`${base}/publications`} class="transition hover:text-accent"
+      <a href={`${base}/publications/`} class="transition hover:text-accent"
         >Publications</a
       >
-      <a href={`${base}/contact`} class="transition hover:text-accent">Contact</a>
+      <a href={`${base}/contact/`} class="transition hover:text-accent">Contact</a>
       <a
-        href="https://github.com/max-nishibuchi"
+        href={person.profiles.github}
         class="transition hover:text-accent">GitHub</a
       >
       <a href="#top" class="inline-flex items-center gap-1 transition hover:text-accent">

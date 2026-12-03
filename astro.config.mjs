@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
+import sitemap from '@astrojs/sitemap';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // DEPLOYMENT TARGET (see PROJECT_PLAN.md §6)
@@ -19,6 +20,8 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
   site: 'https://max-nishibuchi.github.io',
   base: '/about-me',
+  // sitemap-index.xml lists every page for search engines (submit it in Search Console)
+  integrations: [sitemap()],
   vite: {
     plugins: [tailwindcss()],
   },

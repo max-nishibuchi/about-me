@@ -1,33 +1,34 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { person } from '../data/person';
 
 const methods = [
   {    label: 'Email',
-    value: 'max.nishibuchi@gmail.com',
-    href: 'mailto:max.nishibuchi@gmail.com',
+    value: person.email,
+    href: `mailto:${person.email}`,
     note: 'Best way to reach me!',
   },
   {
     label: 'LinkedIn',
     value: 'Max Nishibuchi',
-    href: 'https://www.linkedin.com/in/max-nishibuchi/',
+    href: person.profiles.linkedin,
   },
   {
     label: 'Google Scholar',
     value: 'George M. Nishibuchi',
-    href: 'https://scholar.google.com/citations?user=V1OG24AAAAAJ&hl=en',
+    href: person.profiles.scholar,
   },
   {
     label: 'GitHub',
     value: 'github.com/max-nishibuchi',
-    href: 'https://github.com/max-nishibuchi',
+    href: person.profiles.github,
   },
 ];
 ---
 
 <BaseLayout
   title="Contact · Max Nishibuchi"
-  description="Get in touch with Max Nishibuchi."
+  description="Contact Max (George M.) Nishibuchi by email, LinkedIn, Google Scholar, or GitHub."
 >
   <main class="mx-auto max-w-2xl px-6 pb-24 pt-36">
     <p class="mb-3 font-mono text-sm uppercase tracking-[0.3em] text-accent">

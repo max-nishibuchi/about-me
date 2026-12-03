@@ -3,9 +3,38 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import About from '../components/About.astro';
 import Timeline from '../components/Timeline.astro';
+import { person } from '../data/person';
+
+// Structured data (schema.org) for search engines: says this page is the
+// profile of one person, lists the other names they go by, and links their
+// LinkedIn / Scholar / GitHub profiles (`sameAs`) so search engines treat them
+// all as the same person. Invisible on the page.
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const home = new URL(`${base}/`, Astro.site).href;
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  url: home,
+  mainEntity: {
+    '@type': 'Person',
+    '@id': `${home}#person`,
+    name: person.name,
+    alternateName: person.alternateNames,
+    description: person.summary,
+    jobTitle: person.jobTitle,
+    url: home,
+    image: new URL(`${base}/${person.image}`, Astro.site).href,
+    alumniOf: { '@type': 'CollegeOrUniversity', name: person.alumniOf },
+    knowsAbout: person.knowsAbout,
+    sameAs: Object.values(person.profiles),
+  },
+};
+// "<" escaped so the JSON can never close the <script> tag early.
+const schemaJson = JSON.stringify(schema).replace(/</g, '\\u003c');
 ---
 
 <BaseLayout title="Max Nishibuchi · ML for Chemistry, Materials & HPC">
+  <script slot="head" type="application/ld+json" set:html={schemaJson} />
   <main>
     <Hero />
     <About />

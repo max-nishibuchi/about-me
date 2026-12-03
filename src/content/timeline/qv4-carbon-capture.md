@@ -5,5 +5,5 @@ start: "2022-09"
 end: "2025-04"
 hideDate: true
 title: "Carbon-Capture Degradation Modeling"
-blurb: "Built data and training pipelines analyzing emissions time series from an experimental carbon-capture facility, predicting degradation-product concentrations over time from operator inputs with ensembles of classical models."
+blurb: "Took historical emissions data and operational parameters from the Technology Centre Mongstad to create machine learning ensembles capable of forecasting degradation product emissions forecasting, causal impact analysis, emissions mitigation recommendations for plant operators. Integrated thermodynamic features from DFT calculations of the solvent components with the experimental dataset to improve modeling of degradation kinetics."
 ---

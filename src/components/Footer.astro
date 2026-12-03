@@ -5,24 +5,21 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const year = new Date().getFullYear();
 ---
 
-<footer class="border-t border-fg/5 px-6 py-10">
-  <div
-    class="mx-auto flex max-w-5xl flex-col items-center justify-between gap-4 text-sm text-muted sm:flex-row"
-  >
+<footer class="on-scene bg-floor py-10 text-on-scene-muted">
+  <div class="mx-auto flex max-w-6xl flex-col px-6 gap-6 sm:flex-row sm:items-center sm:justify-between">
     <p>© {year} George M. (Max) Nishibuchi</p>
-    <div class="flex flex-wrap items-center justify-center gap-6">
-      <a href={`${base}/#about`} class="transition hover:text-accent">About</a>
-      <a href={`${base}/publications/`} class="transition hover:text-accent"
-        >Publications</a
-      >
-      <a href={`${base}/contact/`} class="transition hover:text-accent">Contact</a>
-      <a
-        href={person.profiles.github}
-        class="transition hover:text-accent">GitHub</a
-      >
-      <a href="#top" class="inline-flex items-center gap-1 transition hover:text-accent">
-        Back to top <span aria-hidden="true">↑</span>
-      </a>
-    </div>
+    <ul class="flex flex-wrap gap-x-7 gap-y-1">
+      <li><a href={`${base}/#about`} class="inline-block py-2 transition-colors hover:text-on-scene hover:underline">About</a></li>
+      <li><a href={`${base}/#timeline`} class="inline-block py-2 transition-colors hover:text-on-scene hover:underline">Experience</a></li>
+      <li><a href={`${base}/publications/`} class="inline-block py-2 transition-colors hover:text-on-scene hover:underline">Publications</a></li>
+      <li><a href={`${base}/contact/`} class="inline-block py-2 transition-colors hover:text-on-scene hover:underline">Contact</a></li>
+      <li><a href={person.profiles.github} class="inline-block py-2 transition-colors hover:text-on-scene hover:underline">GitHub</a></li>
+      <li>
+        <a href="#top" class="inline-flex items-center gap-1.5 py-2 font-semibold text-on-scene transition-colors hover:underline">
+          Back to top
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5" /></svg>
+        </a>
+      </li>
+    </ul>
   </div>
 </footer>

@@ -11,7 +11,9 @@ that tells the story of his research and career chronologically.
 
 The owner is **not a web developer and does not want to learn** — Claude Code does
 the implementation; the owner reviews the result visually. Favor clean, idiomatic,
-well-structured code and a polished **modern tech / dark** aesthetic.
+well-structured code. The visual world is **"Painted Morning"** (chosen 2026-12-02,
+see `.impeccable/surfaces/` and DESIGN.md): a hand-painted dawn of layered ridges
+and mist that becomes night in dark mode.
 
 See `PROJECT_PLAN.md` for goals, roadmap, and design decisions.
 
@@ -30,7 +32,10 @@ src/
   pages/index.astro        # home page
   layouts/BaseLayout.astro # <html> shell, fonts, meta
   components/
-    Hero.astro             # dark hero with gradient glows
+    Hero.astro             # painted dawn scene + name, focus, roles, actions
+    PaintedPlanes.astro    # multiplane ridge scene (hero, page headers, closing)
+    PageHeader.astro       # short painted band atop inner pages
+    Closing.astro          # home page end: lit cabin + contact actions
     Timeline.astro         # vertical timeline + GSAP animation
   content.config.ts        # content collection schema (timeline)
   content/timeline/*.md    # ONE milestone per file (the timeline's data)
@@ -78,14 +83,23 @@ public/                    # static assets served as-is (favicon, images, CV)
   bloat the repo. (Static figures could later be upgraded to Astro's optimized
   `<Image>`; public/ is used now for uniform image+video handling.)
 - **Design tokens** live in `src/styles/global.css` under `@theme`
-  (`--color-bg`, `--color-surface`, `--color-accent`, `--font-display`, …).
-  Tailwind generates matching utilities (`bg-surface`, `text-accent`, `font-display`).
+  (`--color-bg`, `--color-surface`, `--color-link`, `--color-accent` = lamp amber,
+  `--color-on-scene`, `--font-display` = Young Serif, `--font-sans` = Atkinson
+  Hyperlegible Next; fonts self-hosted in `src/assets/fonts/`). Tailwind generates
+  matching utilities (`bg-surface`, `text-link`, `font-display`). Scene colours
+  (`--sky-*`, `--ridge-*`) and timeline band colours (`--color-band-1..3`) are plain
+  `:root` variables, because Tailwind drops `@theme` variables no utility uses.
+  Content panels use the `cel` utility. No eyebrow labels above headings.
+- **Painted scenes:** ridges are generated at build time by `src/lib/ridges.ts`
+  and drawn by `PaintedPlanes.astro`; `src/scripts/scene.ts` adds the parallax
+  (settle on load, scroll, pointer) and does nothing under reduced motion. Text on
+  a scene uses `text-on-scene` inside an `.on-scene` wrapper.
 - **Light/dark mode:** follows the device setting, plus a sun/moon toggle in the
   top bar (`ThemeToggle.astro`) whose choice is saved in localStorage (picking the
   device's own mode clears it). An inline script in `BaseLayout.astro` sets
-  `<html data-theme="light|dark">` before first paint (no flash). Dark values are
-  the `@theme` defaults; `:root[data-theme="light"]` in `global.css` overrides the
-  same variables. So **only use token colors**: text is `text-fg` (headings) >
+  `<html data-theme="light|dark">` before first paint (no flash). Light (dawn)
+  values are the `@theme` defaults; `:root[data-theme="dark"]` (night) in
+  `global.css` overrides the same variables. So **only use token colors**: text is `text-fg` (headings) >
   `text-strong` > `text-body` > `text-muted`; hairlines are `border-fg/10` etc.
   Never `text-white`, `text-slate-*` or `bg-white/*` (they don't flip). For a
   one-off per-mode tweak use the `dark:` variant (it follows `data-theme`).

@@ -1,0 +1,52 @@
+---
+// The lamp-lit cabin: the scene's one warm light. Drawn as SVG inside a plane,
+// standing on its ridge at (x, y). Scale 1 is about 90 units wide.
+interface Props {
+  x: number;
+  y: number;
+  scale?: number;
+  class?: string; // e.g. show one cabin on wide screens and another on narrow ones
+}
+const { x, y, scale = 1, class: className } = Astro.props;
+---
+
+<g transform={`translate(${x} ${y}) scale(${scale})`} class={className}>
+  {/* warm light spilling from the windows onto the ground */}
+  <ellipse cx="0" cy="4" rx="120" ry="26" fill="url(#lamp-glow)" style="opacity: var(--glow)"></ellipse>
+  <circle cx="0" cy="-30" r="84" fill="url(#lamp-glow)" style="opacity: calc(var(--glow) * 0.8)"></circle>
+  {/* chimney smoke */}
+  <path
+    d="M24 -78 C 14 -96, 34 -108, 22 -124 S 30 -150, 18 -166"
+    fill="none"
+    stroke="var(--smoke)"
+    stroke-width="7"
+    stroke-linecap="round"
+    opacity="0.5"
+    filter="url(#paint)"></path>
+  {/* chimney, then the walls with log courses, then the roof with its eaves */}
+  <rect x="17" y="-80" width="12" height="30" fill="var(--cabin)"></rect>
+  <rect x="15" y="-84" width="16" height="5" fill="var(--cabin-hi)"></rect>
+  <rect x="-36" y="-40" width="72" height="42" fill="var(--cabin)"></rect>
+  <g stroke="var(--cabin-hi)" stroke-width="1.4" opacity="0.7">
+    <line x1="-36" y1="-30" x2="36" y2="-30"></line>
+    <line x1="-36" y1="-20" x2="36" y2="-20"></line>
+    <line x1="-36" y1="-10" x2="36" y2="-10"></line>
+  </g>
+  <path d="M-48 -38 L0 -76 L48 -38 L42 -34 L0 -68 L-42 -34 Z" fill="var(--cabin-hi)"></path>
+  <path d="M-42 -34 L0 -68 L42 -34 Z" fill="var(--cabin)"></path>
+  <g stroke="var(--cabin-hi)" stroke-width="1.2" opacity="0.6">
+    <line x1="-30" y1="-44" x2="30" y2="-44"></line>
+    <line x1="-18" y1="-54" x2="18" y2="-54"></line>
+  </g>
+  {/* lit windows with mullions, and the door left ajar */}
+  <rect x="-28" y="-29" width="15" height="14" fill="var(--color-accent)"></rect>
+  <rect x="13" y="-29" width="15" height="14" fill="var(--color-accent)"></rect>
+  <g stroke="var(--cabin)" stroke-width="1.6">
+    <line x1="-20.5" y1="-29" x2="-20.5" y2="-15"></line>
+    <line x1="-28" y1="-22" x2="-13" y2="-22"></line>
+    <line x1="20.5" y1="-29" x2="20.5" y2="-15"></line>
+    <line x1="13" y1="-22" x2="28" y2="-22"></line>
+  </g>
+  <rect x="-6" y="-24" width="12" height="26" fill="var(--color-accent)" opacity="0.9"></rect>
+  <rect x="-6" y="-24" width="5" height="26" fill="var(--cabin)"></rect>
+</g>

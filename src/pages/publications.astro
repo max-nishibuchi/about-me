@@ -1,74 +1,69 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
 import { getCollection } from 'astro:content';
 
 const pubs = (await getCollection('publications')).sort(
   (a, b) => b.data.year - a.data.year,
 );
+const destination = (url: string) =>
+  url.includes('arxiv.org') ? 'arXiv' : url.includes('doi.org') ? 'DOI' : 'Link';
 ---
 
 <BaseLayout
   title="Publications · Max Nishibuchi"
   description="Peer-reviewed publications by George M. (Max) Nishibuchi."
 >
-  <main class="mx-auto max-w-3xl px-6 pb-24 pt-36">
-    <p class="mb-3 font-mono text-sm uppercase tracking-[0.3em] text-accent">
-      Publications
-    </p>
-    <h1 class="font-display text-4xl font-bold text-fg sm:text-5xl">
-      Selected work
-    </h1>
-    <p class="mt-6 text-lg leading-relaxed text-body">
-      Peer-reviewed research across computational materials science, quantum
-      chemistry, and neuromorphic machine learning.
+  <main id="main">
+    <PageHeader seed={1.6}>
+      <h1 class="font-display text-[clamp(2.6rem,6vw,4.5rem)] leading-none text-on-scene">
+        Selected work
+      </h1>
+    </PageHeader>
+
+    <p class="mx-auto max-w-6xl px-6 pt-12 text-[1.2rem] leading-relaxed text-body">
+      <span class="block max-w-[46ch]">
+        Peer-reviewed research across computational materials science, quantum
+        chemistry, and neuromorphic machine learning.
+      </span>
     </p>
 
-    <ol class="mt-12 space-y-8">
+    <ol class="mx-auto max-w-6xl space-y-5 px-6 pb-28 pt-8">
       {
         pubs.map((p) => (
-          <li class="border-l-2 border-border pl-5 transition-colors hover:border-accent/60">
-            <div class="flex items-baseline gap-3">
-              <span class="font-mono text-sm text-accent">{p.data.year}</span>
-            </div>
-            <h2 class="mt-1 font-display text-lg font-semibold leading-snug text-fg">
+          <li class="cel max-w-4xl p-6 sm:p-7">
+            <h2 class="font-display text-[1.35rem] leading-snug text-fg">
               {p.data.url ? (
                 <a
                   href={p.data.url}
-                  class="transition hover:text-accent"
+                  class="decoration-link/40 decoration-2 hover:text-link hover:underline"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
                   {p.data.title}
+                  <span class="sr-only">(opens in a new tab)</span>
                 </a>
               ) : (
                 p.data.title
               )}
             </h2>
-            <p class="mt-1 text-sm text-muted">
+            <p class="mt-2 text-body">
               {p.data.authors.map((a, i) => (
                 <>
                   {i > 0 && ', '}
-                  {a.includes('Nishibuchi') ? (
-                    <span class="font-semibold text-strong">{a}</span>
-                  ) : (
-                    a
-                  )}
+                  {a.includes('Nishibuchi') ? <strong class="font-semibold text-fg">{a}</strong> : a}
                 </>
               ))}
             </p>
-            {p.data.venue && (
-              <p class="mt-1 text-sm italic text-muted">{p.data.venue}</p>
-            )}
+            <p class="mt-1 text-muted">
+              {p.data.venue && <span class="italic">{p.data.venue} · </span>}
+              <span class="font-semibold tabular-nums">{p.data.year}</span>
+            </p>
             {p.data.url && (
-              <a
-                href={p.data.url}
-                class="mt-2 inline-flex items-center gap-1 text-xs font-medium text-accent transition hover:gap-2"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                View
-                <span aria-hidden="true">→</span>
-              </a>
+              <p class="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-link">
+                <svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3H3v10h10v-3M9 2h5v5M14 2 7.5 8.5" /></svg>
+                {destination(p.data.url)}
+              </p>
             )}
           </li>
         ))

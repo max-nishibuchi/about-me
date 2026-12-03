@@ -1,0 +1,128 @@
+---
+// A multiplane painted landscape: a sky plus stacked ridge planes, each its own
+// layer so src/scripts/scene.ts can move them at different speeds (parallax).
+// Purely decorative: hidden from assistive tech; content sits on top of it.
+import Cabin from './Cabin.astro';
+import {
+  ridgePath,
+  pinesPath,
+  ridgeY,
+  stars as starField,
+  VIEW_W,
+  VIEW_H,
+  type Ridge,
+} from '../lib/ridges';
+
+interface Layer extends Ridge {
+  depth: number; // 0 = horizon (moves most on scroll), 1 = nearest (barely moves)
+  tone: string; // CSS custom property for the fill, e.g. '--ridge-3'
+  pines?: [number, number]; // min and max pine height along the ridge line
+  narrow?: Partial<Ridge>; // a different ridge shape for phone widths (below 40rem)
+}
+
+interface Props {
+  layers: Layer[];
+  // the lit cabin; `narrow` places a second one for phones, where the wide one is cropped away
+  cabin?: { layer: number; x: number; scale?: number; narrow?: { layer: number; x: number; scale?: number } };
+  hazeAfter?: number[]; // bands of morning haze sit in front of these layers
+  topMist?: boolean; // a ragged bank of page-coloured mist hanging from the top edge
+  ground?: Ridge; // final mist plane in the page colour: blends into the page below
+  shade?: boolean; // left-side shadow so cream text reads over any plane
+  fadeTop?: boolean; // page colour fading into the sky (for scenes below content)
+  sky?: 'dawn' | 'dusk';
+  settle?: boolean; // planes settle into place on load (hero only)
+  starCount?: number;
+  starSeed?: number;
+}
+
+const {
+  layers,
+  cabin,
+  hazeAfter = [],
+  topMist = false,
+  ground,
+  shade = false,
+  fadeTop = false,
+  sky = 'dawn',
+  settle = false,
+  starCount = 70,
+  starSeed = 3,
+} = Astro.props;
+
+const starDots = starField(starCount, starSeed);
+const cabinY = cabin ? ridgeY(layers[cabin.layer], cabin.x) + 2 : 0;
+const narrow = cabin?.narrow;
+const narrowRidge = (l: Layer): Ridge => ({ ...l, ...l.narrow });
+const narrowY = narrow ? ridgeY(narrowRidge(layers[narrow.layer]), narrow.x) + 2 : 0;
+// The top mist: the page ground hanging down into the sky with a ragged lower edge.
+const mistPath = (() => {
+  const r = { base: 150, amp: 36, freq: 0.006, seed: 3.7 };
+  let d = `M-40 -20 L-40 ${ridgeY(r, 0).toFixed(1)}`;
+  for (let x = 0; x <= VIEW_W + 40; x += 16) d += ` L${x} ${ridgeY(r, x).toFixed(1)}`;
+  return `${d} L${VIEW_W + 40} -20 Z`;
+})();
+---
+
+<div
+  class:list={['scene', sky === 'dusk' && 'scene--dusk']}
+  data-scene
+  data-settle={settle ? '' : undefined}
+  aria-hidden="true"
+>
+  <div class="plane scene-sky" data-depth="0"></div>
+  <div class="plane scene-stars" data-depth="0.05">
+    <svg viewBox={`0 0 ${VIEW_W} ${VIEW_H}`} preserveAspectRatio="xMidYMax slice">
+      {starDots.map((s) => <circle cx={s.x} cy={s.y} r={s.r} fill="#f3ead7" opacity={s.o} />)}
+    </svg>
+  </div>
+
+  {
+    layers.map((l, i) => (
+      <>
+        <div class="plane" data-depth={l.depth}>
+          <svg viewBox={`0 0 ${VIEW_W} ${VIEW_H}`} preserveAspectRatio="xMidYMax slice">
+            <g filter="url(#paint)" fill={`var(${l.tone})`} class={l.narrow ? 'wide-only' : undefined}>
+              <path d={ridgePath(l)} />
+              {l.pines && <path d={pinesPath(l, l.pines[0], l.pines[1])} />}
+            </g>
+            {l.narrow && (
+              <g filter="url(#paint)" fill={`var(${l.tone})`} class="narrow-only">
+                <path d={ridgePath(narrowRidge(l))} />
+                {l.pines && <path d={pinesPath(narrowRidge(l), l.pines[0], l.pines[1])} />}
+              </g>
+            )}
+            {cabin && cabin.layer === i && (
+              <Cabin x={cabin.x} y={cabinY} scale={cabin.scale ?? 1} class={narrow ? 'cabin-wide' : undefined} />
+            )}
+            {narrow && narrow.layer === i && (
+              <Cabin x={narrow.x} y={narrowY} scale={narrow.scale ?? 1} class="cabin-narrow" />
+            )}
+          </svg>
+        </div>
+        {hazeAfter.includes(i) && <div class="plane scene-haze" data-depth={l.depth + 0.05} />}
+      </>
+    ))
+  }
+
+  {shade && <div class="scene-shade"></div>}
+  <svg class="scene-grain" preserveAspectRatio="none"><rect width="100%" height="100%" filter="url(#grain)"></rect></svg>
+
+  {
+    ground && (
+      <div class="plane" data-depth="1.12">
+        <svg viewBox={`0 0 ${VIEW_W} ${VIEW_H}`} preserveAspectRatio="xMidYMax slice">
+          <path d={ridgePath(ground)} fill="var(--color-bg)" filter="url(#paint)" />
+        </svg>
+      </div>
+    )
+  }
+
+  {fadeTop && <div class="scene-fade-top"></div>}
+  {
+    topMist && (
+      <svg class="scene-top-mist" viewBox={`0 0 ${VIEW_W} 260`} preserveAspectRatio="none">
+        <path d={mistPath} fill="var(--color-bg)" filter="url(#paint)" />
+      </svg>
+    )
+  }
+</div>

@@ -1,0 +1,31 @@
+---
+// A short painted band at the top of the inner pages (Publications, Contact,
+// 404): the same dawn ridges as the home page, with the page title set on the
+// nearest hills. Slot: the page's <h1> (and anything that belongs with it).
+import PaintedPlanes from './PaintedPlanes.astro';
+
+interface Props {
+  seed?: number; // varies the ridge line from page to page
+  cabin?: boolean; // the lit cabin on the middle ridge (the Contact page)
+}
+const { seed = 0, cabin = false } = Astro.props;
+---
+
+<header class="on-scene relative isolate flex h-[21rem] items-end overflow-hidden sm:h-[25rem]">
+  <PaintedPlanes
+    shade
+    hazeAfter={[0]}
+    cabin={cabin ? { layer: 2, x: 1350, scale: 0.75, narrow: { layer: 2, x: 930, scale: 0.5 } } : undefined}
+    starSeed={41 + seed}
+    layers={[
+      { tone: '--ridge-1', depth: 0.15, base: 560, amp: 90, freq: 0.0045, seed: 1.1 + seed },
+      { tone: '--ridge-2', depth: 0.35, base: 660, amp: 70, freq: 0.0065, seed: 3.3 + seed },
+      { tone: '--ridge-4', depth: 0.65, base: 780, amp: 50, freq: 0.01, seed: 5.5 + seed, rise: 300, riseEnd: 0.8, pines: [26, 52] },
+      { tone: '--ridge-5', depth: 0.9, base: 880, amp: 40, freq: 0.014, seed: 7.1 + seed, rise: 380, riseEnd: 0.75, pines: [40, 80] },
+    ]}
+    ground={{ base: 975, amp: 18, freq: 0.01, seed: 2.2 + seed }}
+  />
+  <div class="relative mx-auto w-full max-w-6xl px-6 pb-[clamp(3.5rem,9vw,5.5rem)]">
+    <slot />
+  </div>
+</header>

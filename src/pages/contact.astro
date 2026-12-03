@@ -1,9 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
 import { person } from '../data/person';
 
 const methods = [
-  {    label: 'Email',
+  {
+    label: 'Email',
     value: person.email,
     href: `mailto:${person.email}`,
     note: 'Best way to reach me!',
@@ -30,45 +32,54 @@ const methods = [
   title="Contact · Max Nishibuchi"
   description="Contact Max (George M.) Nishibuchi by email, LinkedIn, Google Scholar, or GitHub."
 >
-  <main class="mx-auto max-w-2xl px-6 pb-24 pt-36">
-    <p class="mb-3 font-mono text-sm uppercase tracking-[0.3em] text-accent">
-      Contact
-    </p>
-    <h1 class="font-display text-4xl font-bold text-fg sm:text-5xl">
-      Get in touch
-    </h1>
-    <p class="mt-6 text-lg leading-relaxed text-body">
-      Thanks for stopping by! I am currently seeking Machine Learning Engineer and Research Engineer roles, and am open
-      to consulting engagements. The best way to get ahold of me is by email. 
-    </p>
+  <main id="main">
+    <PageHeader seed={3.2} cabin>
+      <h1 class="font-display text-[clamp(2.6rem,6vw,4.5rem)] leading-none text-on-scene">
+        Get in touch
+      </h1>
+    </PageHeader>
 
-    <ul class="mt-10 space-y-3">
-      {
-        methods.map((m) => (
-          <li>
-            <a
-              href={m.href}
-              class="group flex items-center justify-between rounded-xl border border-border bg-surface/60 px-5 py-4 transition hover:border-accent/60"
-            >
-              <span class="min-w-0">
-                <span class="block text-sm text-muted">{m.label}</span>
-                <span class="block truncate text-fg">{m.value}</span>
-                {m.note && (
-                  <span class="mt-0.5 block text-xs text-muted">
-                    {m.note}
-                  </span>
-                )}
-              </span>
-              <span
-                class="ml-4 shrink-0 text-slate-500 transition group-hover:translate-x-0.5 group-hover:text-accent"
-                aria-hidden="true"
+    <div class="mx-auto max-w-6xl px-6 pb-28 pt-12">
+      <p class="max-w-[60ch] text-[1.2rem] leading-relaxed text-body">
+        Thanks for stopping by! I am currently seeking Machine Learning Engineer and Research Engineer roles, and am open
+      to consulting engagements. The best way to get ahold of me is by email.
+      </p>
+
+      <ul class="cel mt-10 max-w-3xl divide-y divide-border px-2">
+        {
+          methods.map((m) => (
+            <li>
+              <a
+                href={m.href}
+                class="group grid grid-cols-[5.5rem_minmax(0,1fr)_auto] items-center gap-x-4 rounded-[3px] px-3 py-5 transition-colors hover:bg-fg/[0.04] sm:grid-cols-[9rem_minmax(0,1fr)_auto] sm:px-4"
               >
-                →
-              </span>
-            </a>
-          </li>
-        ))
-      }
-    </ul>
+                <span class="font-semibold text-muted">{m.label}</span>
+                <span class="min-w-0">
+                  <span class="block font-display text-[1.05rem] text-fg [overflow-wrap:anywhere] group-hover:text-link sm:text-[1.2rem]">
+                    {/* allow a line break after "@" and "/" so long addresses wrap cleanly on phones */}
+                    {m.value.replace(/([@/])/g, '$1\u200B')}
+                  </span>
+                  {m.note && <span class="mt-0.5 block text-sm text-muted">{m.note}</span>}
+                </span>
+                <svg
+                  aria-hidden="true"
+                  class="shrink-0 text-muted transition-transform group-hover:translate-x-0.5 group-hover:text-link"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4 10h12M11 5l5 5-5 5" />
+                </svg>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
   </main>
 </BaseLayout>

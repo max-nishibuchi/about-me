@@ -3,6 +3,8 @@ import '../styles/global.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import { person } from '../data/person';
+// Preload the display face: it sets the name in the first viewport.
+import youngSerif from '../assets/fonts/young-serif-400-latin.woff2?url';
 
 interface Props {
   title?: string;
@@ -28,13 +30,13 @@ const ogImage = new URL(`${base}/og-image.png`, Astro.site);
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    {/* mobile browser bar color; the theme script below keeps it matching --color-bg */}
-    <meta name="theme-color" content="#0a0e17" />
+    {/* mobile browser bar colour; the theme script below keeps it matching the sky */}
+    <meta name="theme-color" content="#aebfc5" />
     {/*
       Theme: follows the device's light/dark setting unless the visitor picked a
       mode with the toggle (saved in localStorage). Inline + render-blocking on
       purpose: it sets <html data-theme> before first paint, so the page never
-      flashes the wrong colors. Without JS the site falls back to dark.
+      flashes the wrong colors. Without JS the site shows the dawn (light) scene.
     */}
     <script is:inline>
       (() => {
@@ -59,7 +61,7 @@ const ogImage = new URL(`${base}/og-image.png`, Astro.site);
           root.dataset.theme = theme;
           document
             .querySelector('meta[name="theme-color"]')
-            ?.setAttribute('content', theme === 'light' ? '#f7f9fc' : '#0a0e17');
+            ?.setAttribute('content', theme === 'light' ? '#aebfc5' : '#0a1016');
           document
             .querySelectorAll('[data-theme-toggle]')
             .forEach((b) => b.setAttribute('aria-pressed', String(theme === 'dark')));
@@ -109,21 +111,41 @@ const ogImage = new URL(`${base}/og-image.png`, Astro.site);
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="preload" href={youngSerif} as="font" type="font/woff2" crossorigin />
     <link rel="sitemap" href={`${base}/sitemap-index.xml`} />
     <title>{title}</title>
     {/* page-specific extras, e.g. structured data on the home page */}
     <slot name="head" />
   </head>
-  <body>
+  <body class="flex min-h-svh flex-col">
     <div id="top" aria-hidden="true"></div>
+    <a
+      href="#main"
+      class="sr-only z-[60] rounded-md bg-surface px-4 py-3 font-semibold text-fg focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+      >Skip to content</a
+    >
+    {/* Shared paint for every scene: rough gouache edges, paper grain, lamp glow. */}
+    <svg width="0" height="0" class="absolute" aria-hidden="true" focusable="false">
+      <defs>
+        <filter id="paint" x="-3%" y="-6%" width="106%" height="112%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.011 0.034" numOctaves="3" seed="4" result="noise" />
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="13" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+        <filter id="grain">
+          <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch" />
+          <feColorMatrix values="0 0 0 0 0.24  0 0 0 0 0.2  0 0 0 0 0.15  0 0 0 0.9 0" />
+        </filter>
+        <radialGradient id="lamp-glow">
+          <stop offset="0" stop-color="#f2b24a" stop-opacity="0.6" />
+          <stop offset="1" stop-color="#f2b24a" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+    </svg>
     <Nav />
-    <slot />
+    <div class="flex-1"><slot /></div>
     <Footer />
+    <script>
+      import '../scripts/scene.ts';
+    </script>
   </body>
 </html>

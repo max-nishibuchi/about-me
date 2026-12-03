@@ -1,0 +1,53 @@
+---
+// End of the home page: the trail arrives at the lamp-lit cabin at dusk, with
+// the ways to get in touch. Its nearest plane runs straight into the footer.
+import PaintedPlanes from './PaintedPlanes.astro';
+import { person } from '../data/person';
+---
+
+<section
+  class="on-scene relative isolate flex h-[36rem] items-end overflow-hidden sm:h-[42rem]"
+  aria-labelledby="closing-title"
+>
+  <PaintedPlanes
+    sky="dusk"
+    shade
+    topMist
+    hazeAfter={[0, 1]}
+    starSeed={29}
+    cabin={{ layer: 2, x: 1150, scale: 1.6, narrow: { layer: 3, x: 990, scale: 0.75 } }}
+    layers={[
+      { tone: '--ridge-1', depth: 0.15, base: 600, amp: 70, freq: 0.005, seed: 4.4 },
+      { tone: '--ridge-2', depth: 0.35, base: 690, amp: 60, freq: 0.007, seed: 6.1 },
+      { tone: '--ridge-3', depth: 0.6, base: 780, amp: 34, freq: 0.006, seed: 1.9, pines: [22, 44] },
+      { tone: '--ridge-5', depth: 0.95, base: 930, amp: 30, freq: 0.012, seed: 8.3, rise: 480, riseEnd: 0.7, pines: [50, 104] },
+    ]}
+  />
+
+  <div class="relative mx-auto w-full max-w-6xl px-6 pb-14 sm:pb-16">
+    <h2 id="closing-title" class="font-display text-[clamp(2.4rem,6vw,4.5rem)] leading-none text-on-scene">
+      Get in touch
+    </h2>
+    <div class="mt-7 flex flex-wrap gap-3">
+      <a
+        href={`mailto:${person.email}`}
+        class="inline-flex min-h-12 items-center rounded-full bg-accent px-7 font-semibold text-on-accent shadow-[0_8px_20px_-8px_rgb(0_0_0/0.5)] transition-transform hover:-translate-y-0.5"
+      >
+        Email me
+      </a>
+      <a
+        href={person.profiles.linkedin}
+        class="inline-flex min-h-12 items-center rounded-full border-2 border-on-scene/70 px-7 font-semibold text-on-scene transition-colors hover:border-on-scene hover:bg-on-scene/10"
+      >
+        LinkedIn
+      </a>
+      <a
+        href={person.profiles.scholar}
+        class="inline-flex min-h-12 items-center rounded-full border-2 border-on-scene/70 px-7 font-semibold text-on-scene transition-colors hover:border-on-scene hover:bg-on-scene/10"
+      >
+        Google Scholar
+      </a>
+    </div>
+    <p class="mt-5 select-all text-on-scene-muted">{person.email}</p>
+  </div>
+</section>

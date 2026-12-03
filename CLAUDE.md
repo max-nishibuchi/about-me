@@ -80,6 +80,15 @@ public/                    # static assets served as-is (favicon, images, CV)
 - **Design tokens** live in `src/styles/global.css` under `@theme`
   (`--color-bg`, `--color-surface`, `--color-accent`, `--font-display`, …).
   Tailwind generates matching utilities (`bg-surface`, `text-accent`, `font-display`).
+- **Light/dark mode:** follows the device setting, plus a sun/moon toggle in the
+  top bar (`ThemeToggle.astro`) whose choice is saved in localStorage (picking the
+  device's own mode clears it). An inline script in `BaseLayout.astro` sets
+  `<html data-theme="light|dark">` before first paint (no flash). Dark values are
+  the `@theme` defaults; `:root[data-theme="light"]` in `global.css` overrides the
+  same variables. So **only use token colors**: text is `text-fg` (headings) >
+  `text-strong` > `text-body` > `text-muted`; hairlines are `border-fg/10` etc.
+  Never `text-white`, `text-slate-*` or `bg-white/*` (they don't flip). For a
+  one-off per-mode tweak use the `dark:` variant (it follows `data-theme`).
 - **Accessibility:** always respect `prefers-reduced-motion` for any animation.
 - **Base path:** the site currently deploys as a GitHub *project site* under a
   sub-path. `astro.config.mjs` sets `base`; reference public assets via

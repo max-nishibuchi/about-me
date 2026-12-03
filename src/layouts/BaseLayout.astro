@@ -27,6 +27,68 @@ const ogImage = new URL(`${base}/og-image.png`, Astro.site);
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {/* mobile browser bar color; the theme script below keeps it matching --color-bg */}
+    <meta name="theme-color" content="#0a0e17" />
+    {/*
+      Theme: follows the device's light/dark setting unless the visitor picked a
+      mode with the toggle (saved in localStorage). Inline + render-blocking on
+      purpose: it sets <html data-theme> before first paint, so the page never
+      flashes the wrong colors. Without JS the site falls back to dark.
+    */}
+    <script is:inline>
+      (() => {
+        const root = document.documentElement;
+        const device = matchMedia('(prefers-color-scheme: light)');
+        const systemTheme = () => (device.matches ? 'light' : 'dark');
+        const saved = () => {
+          try {
+            const t = localStorage.getItem('theme');
+            return t === 'light' || t === 'dark' ? t : null;
+          } catch {
+            return null;
+          }
+        };
+        const save = (t) => {
+          try {
+            t ? localStorage.setItem('theme', t) : localStorage.removeItem('theme');
+          } catch {}
+        };
+
+        const apply = (theme) => {
+          root.dataset.theme = theme;
+          document
+            .querySelector('meta[name="theme-color"]')
+            ?.setAttribute('content', theme === 'light' ? '#f7f9fc' : '#0a0e17');
+          document
+            .querySelectorAll('[data-theme-toggle]')
+            .forEach((b) => b.setAttribute('aria-pressed', String(theme === 'dark')));
+        };
+
+        apply(saved() ?? systemTheme());
+
+        // Follow live device changes, unless the visitor has picked a mode.
+        device.addEventListener('change', () => {
+          if (!saved()) apply(systemTheme());
+        });
+
+        // Toggle buttons. Choosing the device's own mode clears the saved
+        // choice, so the site goes back to following the device.
+        document.addEventListener('click', (e) => {
+          if (!(e.target instanceof Element) || !e.target.closest('[data-theme-toggle]')) return;
+          const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+          save(next === systemTheme() ? null : next);
+          const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+          if (document.startViewTransition && !calm) {
+            document.startViewTransition(() => apply(next)); // soft crossfade
+          } else {
+            apply(next);
+          }
+        });
+
+        // Sync the toggle's aria-pressed once the button exists.
+        document.addEventListener('DOMContentLoaded', () => apply(root.dataset.theme));
+      })();
+    </script>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />

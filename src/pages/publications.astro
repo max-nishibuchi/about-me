@@ -15,10 +15,10 @@ const pubs = (await getCollection('publications')).sort(
     <p class="mb-3 font-mono text-sm uppercase tracking-[0.3em] text-accent">
       Publications
     </p>
-    <h1 class="font-display text-4xl font-bold text-white sm:text-5xl">
+    <h1 class="font-display text-4xl font-bold text-fg sm:text-5xl">
       Selected work
     </h1>
-    <p class="mt-6 text-lg leading-relaxed text-slate-300">
+    <p class="mt-6 text-lg leading-relaxed text-body">
       Peer-reviewed research across computational materials science, quantum
       chemistry, and neuromorphic machine learning.
     </p>
@@ -30,7 +30,7 @@ const pubs = (await getCollection('publications')).sort(
             <div class="flex items-baseline gap-3">
               <span class="font-mono text-sm text-accent">{p.data.year}</span>
             </div>
-            <h2 class="mt-1 font-display text-lg font-semibold leading-snug text-white">
+            <h2 class="mt-1 font-display text-lg font-semibold leading-snug text-fg">
               {p.data.url ? (
                 <a
                   href={p.data.url}
@@ -44,12 +44,12 @@ const pubs = (await getCollection('publications')).sort(
                 p.data.title
               )}
             </h2>
-            <p class="mt-1 text-sm text-slate-400">
+            <p class="mt-1 text-sm text-muted">
               {p.data.authors.map((a, i) => (
                 <>
                   {i > 0 && ', '}
                   {a.includes('Nishibuchi') ? (
-                    <span class="font-semibold text-slate-200">{a}</span>
+                    <span class="font-semibold text-strong">{a}</span>
                   ) : (
                     a
                   )}
@@ -57,7 +57,7 @@ const pubs = (await getCollection('publications')).sort(
               ))}
             </p>
             {p.data.venue && (
-              <p class="mt-1 text-sm italic text-slate-400">{p.data.venue}</p>
+              <p class="mt-1 text-sm italic text-muted">{p.data.venue}</p>
             )}
             {p.data.url && (
               <a

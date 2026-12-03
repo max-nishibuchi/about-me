@@ -1,8 +1,10 @@
 @import "tailwindcss";
 
-/* Design tokens: modern tech / dark theme.
+/* Design tokens: modern tech theme, dark by default with a light variant.
    Defined in @theme so Tailwind generates matching utilities
-   (e.g. text-accent, bg-surface, font-display). */
+   (e.g. text-fg, text-body, bg-surface, text-accent, font-display).
+   Components use ONLY these color names (not text-white / text-slate-300),
+   so both modes stay correct. The light values are in the block below. */
 @theme {
   --color-bg: #0a0e17;
   --color-surface: #111827;
@@ -10,18 +12,46 @@
   --color-accent: #60a5fa;   /* blue */
   --color-accent-2: #22d3ee; /* cyan */
 
+  /* text, strongest to softest; fg also draws faint hairlines (border-fg/10) */
+  --color-fg: #ffffff;     /* headings */
+  --color-strong: #e2e8f0; /* emphasis */
+  --color-body: #cbd5e1;   /* body copy */
+  --color-muted: #94a3b8;  /* secondary info */
+
   --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
 }
 
+/* Active theme = <html data-theme="light|dark">, set before first paint by the
+   inline script in BaseLayout.astro: the device setting, unless the visitor
+   picked a mode with the toggle. `dark:` utilities follow it too. */
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+/* Light mode. Same token names, light values: mirrors the dark text scale
+   (slate 200/300/400 -> 800/700/600) and darkens the accents so they keep
+   enough contrast on a light background. */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --color-bg: #f7f9fc;
+  --color-surface: #ffffff;
+  --color-border: #dbe2ea;
+  --color-accent: #2563eb;   /* blue-600 */
+  --color-accent-2: #0e7490; /* cyan-700 */
+
+  --color-fg: #0f172a;
+  --color-strong: #1e293b;
+  --color-body: #334155;
+  --color-muted: #475569;
+}
+
 html {
   scroll-behavior: smooth;
-  color-scheme: dark;
+  color-scheme: dark; /* native scrollbars + form controls match the mode */
 }
 
 body {
   background-color: var(--color-bg);
-  color: #e5e7eb;
+  color: var(--color-strong);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
 }

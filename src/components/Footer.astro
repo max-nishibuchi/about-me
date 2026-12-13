@@ -15,6 +15,12 @@ const year = new Date().getFullYear();
       <li><a href={`${base}/contact/`} class="inline-block py-2 transition-colors hover:text-on-scene hover:underline">Contact</a></li>
       <li><a href={person.profiles.github} class="inline-block py-2 transition-colors hover:text-on-scene hover:underline">GitHub</a></li>
       <li>
+        <a href={`${base}/rss.xml`} class="inline-flex items-center gap-1.5 py-2 transition-colors hover:text-on-scene hover:underline">
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a9 9 0 0 1 9 9" /><path d="M4 4a16 16 0 0 1 16 16" /><circle cx="5" cy="19" r="1.5" fill="currentColor" /></svg>
+          RSS
+        </a>
+      </li>
+      <li>
         <a href="#top" class="inline-flex items-center gap-1.5 py-2 font-semibold text-on-scene transition-colors hover:underline">
           Back to top
           <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5" /></svg>

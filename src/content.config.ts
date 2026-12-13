@@ -68,6 +68,10 @@ const publications = defineCollection({
     authors: z.array(z.string()),
     venue: z.string().optional(),
     year: z.number(),
+    date: z
+      .string()
+      .regex(/^\d{4}(-\d{2}(-\d{2})?)?$/)
+      .optional(), // optional exact date ("YYYY", "YYYY-MM", or "YYYY-MM-DD") for RSS ordering
     url: z.string().optional(),
   }),
 });

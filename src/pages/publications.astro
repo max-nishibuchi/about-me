@@ -3,6 +3,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import { getCollection } from 'astro:content';
 
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const rssHref = `${base}/rss.xml`;
+const rssFullUrl = new URL(rssHref, Astro.site).href;
+
 const pubs = (await getCollection('publications')).sort(
   (a, b) => b.data.year - a.data.year,
 );
@@ -27,17 +31,35 @@ const destination = (url: string) =>
       </h1>
     </PageHeader>
 
-    <p class="mx-auto max-w-6xl px-6 pt-12 text-[1.2rem] leading-relaxed text-body">
-      <span class="block max-w-[46ch]">
-        Peer-reviewed research across computational materials science, quantum
-        chemistry, and neuromorphic machine learning.
-      </span>
-    </p>
+    <div class="mx-auto max-w-6xl px-6 pt-12">
+      <div class="flex max-w-4xl flex-wrap items-end justify-between gap-x-8 gap-y-4">
+        <p class="max-w-[46ch] text-[1.2rem] leading-relaxed text-body">
+          Peer-reviewed research across computational materials science, quantum
+          chemistry, and neuromorphic machine learning.
+        </p>
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+          <a
+            href={rssHref}
+            class="inline-flex items-center gap-1.5 font-semibold text-link hover:underline"
+          >
+            <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a9 9 0 0 1 9 9" /><path d="M4 4a16 16 0 0 1 16 16" /><circle cx="5" cy="19" r="1.5" fill="currentColor" /></svg>
+            Subscribe via RSS
+          </a>
+          <button
+            type="button"
+            data-copy-rss={rssFullUrl}
+            class="cursor-pointer rounded-[6px] border border-border bg-surface px-3 py-1.5 text-sm font-semibold text-muted transition-colors hover:text-fg"
+          >
+            Copy feed URL
+          </button>
+        </div>
+      </div>
+    </div>
 
     <ol class="mx-auto max-w-6xl space-y-5 px-6 pb-28 pt-8">
       {
         pubs.map((p) => (
-          <li class="cel max-w-4xl p-6 sm:p-7">
+          <li id={`pub-${p.id}`} class="cel max-w-4xl scroll-mt-24 p-6 sm:p-7">
             <h2 class="font-display text-[1.35rem] leading-snug text-fg">
               {p.data.url ? (
                 <a
@@ -76,4 +98,22 @@ const destination = (url: string) =>
       }
     </ol>
   </main>
+  <script>
+    const btn = document.querySelector<HTMLButtonElement>('[data-copy-rss]');
+    if (btn && navigator.clipboard) {
+      let timer: number | undefined;
+      btn.addEventListener('click', async () => {
+        const url = btn.dataset.copyRss;
+        if (!url) return;
+        try {
+          await navigator.clipboard.writeText(url);
+          btn.textContent = 'Copied';
+          window.clearTimeout(timer);
+          timer = window.setTimeout(() => {
+            btn.textContent = 'Copy feed URL';
+          }, 2000);
+        } catch {}
+      });
+    }
+  </script>
 </BaseLayout>
